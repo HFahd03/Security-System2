@@ -1,45 +1,58 @@
 #!/bin/bash
 
+# ==========================================
+# Troubleshooting Script - Linux System Check
+# ==========================================
 
-# Output file with date
+# Create an output file with date and time
+# This helps track when the script was run
 OUTPUT="troubleshoot_$(date +%F_%H-%M-%S).txt"
 
+# Start writing to the output file
 echo "Starting troubleshooting..." > $OUTPUT
 echo "Date: $(date)" >> $OUTPUT
 echo "=================================" >> $OUTPUT
 
-# ---------- SYSTEM INFO ----------
+# ---------- SYSTEM INFORMATION ----------
+# This shows basic system and kernel info
 echo -e "\n[System Information]" >> $OUTPUT
 uname -a >> $OUTPUT
 
-# ---------- NETWORK ----------
+# ---------- NETWORK CHECK ----------
+# These commands check IP address and routing
 echo -e "\n[Network Check]" >> $OUTPUT
-ip a >> $OUTPUT 2>&1
-ip route >> $OUTPUT 2>&1
-ping -c 3 google.com >> $OUTPUT 2>&1
+ip a >> $OUTPUT 2>&1       # Shows network interfaces
+ip route >> $OUTPUT 2>&1   # Shows routing table
+ping -c 3 google.com >> $OUTPUT 2>&1  # Tests internet connectivity
 
-# ---------- DNS ----------
+# ---------- DNS CHECK ----------
+# This checks DNS configuration
 echo -e "\n[DNS Check]" >> $OUTPUT
 cat /etc/resolv.conf >> $OUTPUT 2>&1
 
-# ---------- DISK ----------
+# ---------- DISK USAGE ----------
+# This checks if disk is full or not
 echo -e "\n[Disk Usage]" >> $OUTPUT
 df -h >> $OUTPUT
 
-# ---------- PERMISSIONS ----------
+# ---------- PERMISSIONS CHECK ----------
+# These commands check important system file permissions
 echo -e "\n[Permissions Check]" >> $OUTPUT
 ls -l /bin/ls >> $OUTPUT 2>&1
 ls -l /bin/cat >> $OUTPUT 2>&1
 ls -l /etc/passwd >> $OUTPUT 2>&1
 ls -l /etc/sudoers >> $OUTPUT 2>&1
 
-# ---------- SERVICES ----------
+# ---------- SERVICE CHECK ----------
+# This checks if SSH service is running
 echo -e "\n[SSH Service Status]" >> $OUTPUT
-systemctl status ssh >> $OUTPUT 2>&1
+systemctl status sshd >> $OUTPUT 2>&1
 
-# ---------- FSTAB ----------
+# ---------- FILESYSTEM CONFIG ----------
+# This checks fstab which is important for boot
 echo -e "\n[Filesystem Config]" >> $OUTPUT
 cat /etc/fstab >> $OUTPUT 2>&1
 
 # ---------- FINISH ----------
+# Final message to show script is done
 echo -e "\nTroubleshooting complete. Check file: $OUTPUT"
