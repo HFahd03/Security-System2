@@ -1,0 +1,45 @@
+#!/bin/bash
+
+
+# Output file with date
+OUTPUT="troubleshoot_$(date +%F_%H-%M-%S).txt"
+
+echo "Starting troubleshooting..." > $OUTPUT
+echo "Date: $(date)" >> $OUTPUT
+echo "=================================" >> $OUTPUT
+
+# ---------- SYSTEM INFO ----------
+echo -e "\n[System Information]" >> $OUTPUT
+uname -a >> $OUTPUT
+
+# ---------- NETWORK ----------
+echo -e "\n[Network Check]" >> $OUTPUT
+ip a >> $OUTPUT 2>&1
+ip route >> $OUTPUT 2>&1
+ping -c 3 google.com >> $OUTPUT 2>&1
+
+# ---------- DNS ----------
+echo -e "\n[DNS Check]" >> $OUTPUT
+cat /etc/resolv.conf >> $OUTPUT 2>&1
+
+# ---------- DISK ----------
+echo -e "\n[Disk Usage]" >> $OUTPUT
+df -h >> $OUTPUT
+
+# ---------- PERMISSIONS ----------
+echo -e "\n[Permissions Check]" >> $OUTPUT
+ls -l /bin/ls >> $OUTPUT 2>&1
+ls -l /bin/cat >> $OUTPUT 2>&1
+ls -l /etc/passwd >> $OUTPUT 2>&1
+ls -l /etc/sudoers >> $OUTPUT 2>&1
+
+# ---------- SERVICES ----------
+echo -e "\n[SSH Service Status]" >> $OUTPUT
+systemctl status ssh >> $OUTPUT 2>&1
+
+# ---------- FSTAB ----------
+echo -e "\n[Filesystem Config]" >> $OUTPUT
+cat /etc/fstab >> $OUTPUT 2>&1
+
+# ---------- FINISH ----------
+echo -e "\nTroubleshooting complete. Check file: $OUTPUT"
